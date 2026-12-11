@@ -1,0 +1,241 @@
+{
+  "name": "FluidNC",
+  "version": "3.0.3",
+  "source_url": "https://github.com/bdring/FluidNC/tree/v3.0.3",
+  "release_url": "https://github.com/bdring/FluidNC/releases/tag/v3.0.3",
+  "funding_url": "https://www.paypal.com/donate/?hosted_button_id=8DYLB6ZYYDG7Y",
+  "images": {
+    "esp32-wifi_s3-firmware": {
+      "size": 2026096,
+      "offset": "0x10000",
+      "path": "esp32/wifi_s3/firmware.bin",
+      "signature": {
+        "algorithm": "SHA2-256",
+        "value": "bc278ae9d24a61e5a0885d27283016eb186797f07e58535b9e20947379255f1b"
+      }
+    },
+    "esp32-wifi_s3-4m-filesystem": {
+      "size": 2031616,
+      "offset": "0x3d0000",
+      "path": "esp32/wifi_s3/4m/littlefs.bin",
+      "signature": {
+        "algorithm": "SHA2-256",
+        "value": "857dd6739c7022ed966e574e4f022b6da196cb5ae5b71c4f757d235b3e01d780"
+      }
+    },
+    "esp32-wifi_s3-4m_s3-partitions": {
+      "size": 3072,
+      "offset": "0x8000",
+      "path": "esp32/4m/partitions.bin",
+      "signature": {
+        "algorithm": "SHA2-256",
+        "value": "a67752ec6219ff63f32ee2416bfa0005ed34d0e6dba59a36eba21f6c666319c5"
+      }
+    },
+    "esp32-wifi_s3_s3-bootloader": {
+      "size": 15104,
+      "offset": "0x1000",
+      "path": "esp32/bootloader.bin",
+      "signature": {
+        "algorithm": "SHA2-256",
+        "value": "175df8bcabaee9bb1027381153f0398226266162a32c2a04c1cf0253dbe87987"
+      }
+    },
+    "esp32-wifi_s3_s3-bootapp": {
+      "size": 8192,
+      "offset": "0xe000",
+      "path": "esp32/boot_app0.bin",
+      "signature": {
+        "algorithm": "SHA2-256",
+        "value": "f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0"
+      }
+    },
+    "esp32-wifi_s3_usb-otg-firmware": {
+      "size": 2052704,
+      "offset": "0x10000",
+      "path": "esp32/wifi_s3_usb-otg/firmware.bin",
+      "signature": {
+        "algorithm": "SHA2-256",
+        "value": "4aaf5d8a5e75d950b2a3e41126fa09bb9664c811747111ef7556f1993820756a"
+      }
+    },
+    "esp32-wifi_s3_usb-otg-4m-filesystem": {
+      "size": 2031616,
+      "offset": "0x3d0000",
+      "path": "esp32/wifi_s3_usb-otg/4m/littlefs.bin",
+      "signature": {
+        "algorithm": "SHA2-256",
+        "value": "fcf22b0a6407614df1a445cb01dd2900f2c8d20f1966859884a0e1e3aeeb0607"
+      }
+    },
+    "esp32-wifi_s3_usb-otg-4m_s3-partitions": {
+      "size": 3072,
+      "offset": "0x8000",
+      "path": "esp32/4m/partitions.bin",
+      "signature": {
+        "algorithm": "SHA2-256",
+        "value": "a67752ec6219ff63f32ee2416bfa0005ed34d0e6dba59a36eba21f6c666319c5"
+      }
+    },
+    "esp32-wifi_s3_usb-otg_s3-bootloader": {
+      "size": 15104,
+      "offset": "0x1000",
+      "path": "esp32/bootloader.bin",
+      "signature": {
+        "algorithm": "SHA2-256",
+        "value": "175df8bcabaee9bb1027381153f0398226266162a32c2a04c1cf0253dbe87987"
+      }
+    },
+    "esp32-wifi_s3_usb-otg_s3-bootapp": {
+      "size": 8192,
+      "offset": "0xe000",
+      "path": "esp32/boot_app0.bin",
+      "signature": {
+        "algorithm": "SHA2-256",
+        "value": "f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0"
+      }
+    }
+  },
+  "installable": {
+    "name": "installable",
+    "description": "Things you can install",
+    "choice-name": "Processor type",
+    "choices": [
+      {
+        "name": "esp32",
+        "description": "ESP32-WROOM",
+        "choice-name": "Firmware variant",
+        "choices": [
+          {
+            "name": "wifi_s3",
+            "description": "Supports WiFi and WebUI on the esp32_s3",
+            "choice-name": "Installation type",
+            "choices": [
+              {
+                "name": "fresh-install",
+                "description": "Complete FluidNC installation, erasing all previous data",
+                "erase": true,
+                "images": [
+                  "esp32-wifi_s3-4m_s3-partitions",
+                  "esp32-wifi_s3_s3-bootloader",
+                  "esp32-wifi_s3_s3-bootapp",
+                  "esp32-wifi_s3-firmware",
+                  "esp32-wifi_s3-4m-filesystem"
+                ]
+              },
+              {
+                "name": "firmware-update",
+                "description": "Update FluidNC to latest firmware version, preserving previous filesystem data.",
+                "erase": false,
+                "images": [
+                  "esp32-wifi_s3-firmware"
+                ]
+              },
+              {
+                "name": "filesystem-update",
+                "description": "Update FluidNC filesystem only, erasing previous filesystem data.",
+                "erase": false,
+                "images": [
+                  "esp32-wifi_s3-4m-filesystem"
+                ]
+              }
+            ]
+          },
+          {
+            "name": "wifi_s3_usb-otg",
+            "description": "Supports WiFi and WebUI on the esp32_s3 with runtime USB configuration",
+            "choice-name": "Installation type",
+            "choices": [
+              {
+                "name": "fresh-install",
+                "description": "Complete FluidNC installation, erasing all previous data",
+                "erase": true,
+                "images": [
+                  "esp32-wifi_s3_usb-otg-4m_s3-partitions",
+                  "esp32-wifi_s3_usb-otg_s3-bootloader",
+                  "esp32-wifi_s3_usb-otg_s3-bootapp",
+                  "esp32-wifi_s3_usb-otg-firmware",
+                  "esp32-wifi_s3_usb-otg-4m-filesystem"
+                ]
+              },
+              {
+                "name": "firmware-update",
+                "description": "Update FluidNC to latest firmware version, preserving previous filesystem data.",
+                "erase": false,
+                "images": [
+                  "esp32-wifi_s3_usb-otg-firmware"
+                ]
+              },
+              {
+                "name": "filesystem-update",
+                "description": "Update FluidNC filesystem only, erasing previous filesystem data.",
+                "erase": false,
+                "images": [
+                  "esp32-wifi_s3_usb-otg-4m-filesystem"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "shared_data_commit": "7358f6bcbd88ba9211cef73b29a2ef9426c781c3",
+  "default_config": "artframe-2436-multi-rooster-d",
+  "configs": [
+    {
+      "key": "artframe-1824-multi-rooster-b",
+      "file": "ArtFrame1824.yaml",
+      "sha256": "7a7e702fc1b47030a0cee25bf0f4a532ddce91f96baa72dabfe9946259426a49",
+      "meta": "B1.2.2"
+    },
+    {
+      "key": "artframe-1824-multi-rooster-d",
+      "file": "ArtFrame1824-RevD.yaml",
+      "sha256": "c668cae336817a337082713dad4cd2bb90da46b758763cdbce0e3d2a4d10c1aa",
+      "meta": "1.2.2"
+    },
+    {
+      "key": "artframe-2436-multi-rooster-b",
+      "file": "ArtFrame2436.yaml",
+      "sha256": "8cb1c08050fa3fd2a7de58e3a8c22e413dd4ad026cea4851ed9faf1e3f9477e6",
+      "meta": "B1.2.2"
+    },
+    {
+      "key": "artframe-2436-multi-rooster-d",
+      "file": "ArtFrame2436-RevD.yaml",
+      "sha256": "6bde7ccbf66ede3c25c98426974cad17a87b0d934dba8222f24dc8a9b4daacd3",
+      "meta": "1.2.2"
+    },
+    {
+      "key": "artframe-2472-multi-rooster-b",
+      "file": "ArtFramePanorama.yaml",
+      "sha256": "c577fc0543faa2c414813c064cc6a76c6f9d29c593ca3b0e1a09236ed69a3e00",
+      "meta": "B1.2.1"
+    },
+    {
+      "key": "artframe-2472-multi-rooster-d",
+      "file": "ArtFramePanorama-RevD.yaml",
+      "sha256": "b393870106695c6f861db3c2e8cd26d0728c95c016a379d6afb01bfbda429b6a",
+      "meta": "1.2.1"
+    },
+    {
+      "key": "eggbot-hen-d",
+      "file": "EggBot.yaml",
+      "sha256": "6b2209da401057b33b0732c31faba8a1c3007c515e33b191fdccdb6f3c359eb3",
+      "meta": "1.2.0"
+    },
+    {
+      "key": "watercolorbot-hen-d",
+      "file": "wcb.yaml",
+      "sha256": "f4ff8d3849bac9cb595e0392a9602f6619799ea3933f8e20f949dbb043b2c67d",
+      "meta": "1.2.0"
+    },
+    {
+      "key": "handwriter-85-hen-d",
+      "file": "HandWriter_Config.yaml",
+      "sha256": "c4abb08eba7d9229cf3f86a4a7b95e085507235c5a94607fe80c7dc5266adca7",
+      "meta": "1.1.1"
+    }
+  ]
+}
